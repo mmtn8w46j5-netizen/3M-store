@@ -298,3 +298,15 @@ body.dark .old,body.dark .brand{color:#cbd5e1!important}
 #countdown{margin-right:10px;background:#fff;color:#c0392b;
   padding:2px 8px;border-radius:20px}
 }
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+
+@media (max-width:600px){
+  header{flex-wrap:wrap;gap:8px;padding:10px}
+  .ownerBtn{width:44px;height:44px;flex:0 0 auto}
+  .searchBox, .search{flex:1 1 100%;order:3;width:100%}
+  .hero{padding:24px 16px;text-align:center}
+  .hero h1{font-size:26px;line-height:1.4}
+  .hero .btn{display:block;width:85%;margin:10px auto;
+    padding:14px;line-height:1.4;height:auto}
+}
