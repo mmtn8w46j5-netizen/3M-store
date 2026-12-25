@@ -313,8 +313,8 @@ html,body{overflow-x:hidden;max-width:100%}
 @media (max-width:600px){
   .banner{height:auto!important;min-height:0!important;overflow:hidden!important}
   .bannerText{position:static!important;transform:none!important;
-width:auto!important;max-width:100%!important;
-              padding:26px 14px!important;text-align:center!important}
+    width:auto!important;max-width:100%!important;
+    padding:26px 14px!important;text-align:center!important}
   .bannerText h1{font-size:27px!important;line-height:1.45!important;
     white-space:normal!important}
   .bannerText .typing{font-size:18px!important;line-height:1.6!important;
@@ -325,4 +325,12 @@ width:auto!important;max-width:100%!important;
     line-height:1.6!important;font-size:19px!important;
     overflow:visible!important}
   .stats{margin-top:16px!important;transform:none!important}
+}
+@media (max-width:600px){
+  nav{display:flex!important;overflow-x:auto!important;
+    white-space:nowrap!important;justify-content:flex-start!important;
+    gap:18px!important;padding:10px 14px!important;
+    scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a,nav button{flex:0 0 auto!important}
 }
