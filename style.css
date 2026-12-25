@@ -310,3 +310,12 @@ html,body{overflow-x:hidden;max-width:100%}
   .hero .btn{display:block;width:85%;margin:10px auto;
     padding:14px;line-height:1.4;height:auto}
 }
+@media (max-width:600px){
+  .hero a,.hero button,.hero .btn{
+    height:auto!important;min-height:54px!important;
+    overflow:visible!important;padding:10px 16px!important;
+    line-height:1.9!important;font-size:19px!important}
+  .hero a *,.hero button *{
+    line-height:1.9!important;overflow:visible!important;
+    transform:none!important;position:static!important}
+}
