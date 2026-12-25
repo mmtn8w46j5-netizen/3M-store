@@ -1,6 +1,6 @@
 var ADMIN_PASSWORD = "admin123";
 var phone = localStorage.getItem("shopPhone") || "201000000000";
-var shopNameSaved = localStorage.getItem("shopName") || "النور للأجهزة الكهربائية";
+var shopNameSaved = localStorage.getItem("shopName") || "3M للأجهزة الكهربائية";
 
 var defaultProducts = [
 {id:1,cat:"fridge",brand:"Samsung",name:"تلاجة سامسونج 18 قدم",desc:"نوفروست إنفرتر",price:38999,old:44999,rate:4.8,img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=700"},
