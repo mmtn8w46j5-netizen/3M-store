@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3M|shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="offerBar">
+  <span id="offerText">🔥 خصم 20% على الغسالات</span>
+  <span id="countdown"></span>
+</div>
+<header class="header">
+<div class="logo">3M<span>|shop</span></div>
+<div class="searchBox">
+<input id="search" placeholder="ابحث عن تلاجة، غسالة..." oninput="renderProducts()">
+<button>🔍</button>
+</div>
+<button class="ownerBtn" onclick="openLogin()" title="لوحة تحكم صاحب المحل">
+  <span class="gear">⚙️</span>
+  <span class="ownerText">التحكم</span>
+</button>
+<div class="cart" onclick="openCart()">🛒<span id="cartCount">0</span></div>
+</header>
+
+<nav class="subnav">
+<button onclick="setCat('all')">الكل</button>
+<button onclick="setCat('fridge')">تلاجات</button>
+<button onclick="setCat('washer')">غسالات</button>
+<button onclick="setCat('ac')">تكييفات</button>
+<button onclick="setCat('tv')">شاشات</button>
+<button onclick="setCat('small')">أجهزة صغيرة</button>
+<button onclick="goRepair()">🔧 صيانة الأجهزة</button>
+</nav>
+
+<div class="marquee"><div>🔧 عندك جهاز بايظ؟ احجز صيانة &nbsp;•&nbsp; 🚚 توصيل سريع &nbsp;•&nbsp; 🛡️ ضمان رسمي &nbsp;•&nbsp; 🔥 عروض اليوم &nbsp;•&nbsp; 🔧 عندك جهاز بايظ؟ احجز صيانة &nbsp;•&nbsp; 🚚 توصيل سريع &nbsp;•&nbsp; 🛡️ ضمان رسمي &nbsp;•&nbsp; 🔥 عروض اليوم &nbsp;•&nbsp;</div></div>
+
+<div class="banner">
+<img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1600">
+<div class="bannerText">
+<h1>عروض الأجهزة <span>الكبيرة</span></h1>
+<div class="typing" id="typing"></div>
+<button class="btn orange" onclick="goProducts()">تسوق العروض 🛒</button>
+<button class="btn" onclick="goRepair()">جهازي بايظ 🔧</button>
+</div>
+</div>
+
+<main class="wrap">
+
+<div class="stats reveal">
+<div><b data-count="500">0</b>عميل سعيد +</div>
+<div><b data-count="1200">0</b>جهاز اتصلح +</div>
+<div><b data-count="24">0</b>ساعة للرد</div>
+<div><b data-count="100">0</b>% ضمان صيانة</div>
+</div>
+
+<section class="repair reveal" id="repair">
+<div>
+<span class="floatIcon">🔧</span>
+<h2>عندك جهاز <span>بايظ؟</span><br>احنا نصلحهولك</h2>
+<p>تلاجة مش بتسقع؟ غسالة بتخبط؟ تكييف مش بيبرد؟ ابعت المشكلة وهنكلمك، والفني ييجي لحد البيت. قطع غيار أصلية وضمان على التصليح.</p>
+<div class="steps">
+<div>📩<b>ابعت الطلب</b></div>
+<div>📞<b>هنكلمك</b></div>
+<div>🔧<b>الفني يصلح</b></div>
+<div>🛡️<b>ضمان</b></div>
+</div>
+</div>
+
+<form class="form" onsubmit="bookRepair(event)">
+<h3>احجز صيانة 🛠️</h3>
+<input id="rName" placeholder="اسمك" required>
+<input id="rPhone" placeholder="رقم موبايلك" required>
+<select id="rDevice">
+<option>تلاجة</option><option>غسالة</option><option>تكييف</option>
+<option>شاشة</option><option>بوتاجاز</option><option>سخان</option>
+</select>
+<textarea id="rProblem" placeholder="الماركة والمشكلة" required></textarea>
+<input id="rAddress" placeholder="العنوان">
+<button class="btn orange full">ابعت واتساب 💬</button>
+</form>
+</section>
+
+<section id="productsArea">
+<div class="toolbar">
+<b id="resultText"></b>
+<select id="sort" onchange="renderProducts()">
+<option value="new">المميزة</option>
+<option value="low">الأرخص</option>
+<option value="high">الأغلى</option>
+</select>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+</main>
+
+<button class="repairFloat" onclick="goRepair()">🔧 جهازك بايظ؟</button>
+<footer>3M| للأجهزة الكهربائية<br>بيع • صيانة • ضمان<br>تصميم YOUSEF SAID</footer>
+<div id="toast">تم ✅</div>
+
+<div class="modal" id="loginModal">
+<div class="box smallBox">
+<button class="close" onclick="closeModal('loginModal')">✕</button>
+<h2>تسجيل الدخول</h2>
+<input type="password" id="password" placeholder="كلمة السر admin123">
+<button class="btn full" onclick="login()">دخول</button>
+</div>
+</div>
+
+<div class="modal" id="adminModal">
+<div class="box">
+<button class="close" onclick="closeModal('adminModal')">✕</button>
+<h2>⚙️ لوحة تحكم صاحب المحل</h2>
+
+<label>رقم الواتساب</label><input id="shopPhone" placeholder="2010xxxxxxxx">
+<button class="btn full" onclick="saveSettings()">حفظ بيانات المحل</button>
+<hr><h3 id="formTitle">➕ إضافة منتج</h3>
+<input type="hidden" id="editId">
+<input id="pName" placeholder="اسم المنتج">
+<input id="pBrand" placeholder="الماركة">
+<select id="pCat">
+<option value="fridge">تلاجات</option>
+<option value="washer">غسالات</option>
+<option value="ac">تكييفات</option>
+<option value="tv">شاشات</option>
+<option value="small">أجهزة صغيرة</option>
+</select>
+<input id="pPrice" type="number" placeholder="السعر">
+<input id="pOld" type="number" placeholder="السعر قبل الخصم">
+<input id="pImg" placeholder="رابط الصورة">
+<textarea id="pDesc" placeholder="وصف المنتج"></textarea>
+<button class="btn orange full" onclick="saveProduct()">حفظ المنتج</button>
+<hr>
+<div id="adminList"></div>
+<button class="btn red full" onclick="logout()">تسجيل خروج</button>
+</div>
+</div>
+
+<div class="modal" id="cartModal">
+<div class="box smallBox">
+<button class="close" onclick="closeModal('cartModal')">✕</button>
+<h2>سلة التسوق 🛒</h2>
+<div id="cartItems"></div>
+<h3>الإجمالي: <span id="total">0</span> جنيه</h3>
+<button class="btn full" onclick="sendOrder()">إتمام الشراء واتساب</button>
+</div>
+</div>
+<div id="loader">
+  <div class="loaderLogo">النور<span>.shop</span></div>
+  <div class="loaderDots"><i></i><i></i><i></i></div>
+  <p>بنجهزلك العروض 🔥</p>
+</div>
+
+<div id="cursorGlow"></div>
+<button id="themeBtn" onclick="toggleTheme()">🌙</button>
+<div id="fancyToast"></div>
+
+<nav id="bottomNav">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<small>الرئيسية</small></button>
+  <button onclick="goProducts()">🛍️<small>المنتجات</small></button>
+  <button onclick="typeof openCart==='function'&&openCart()">🛒<small>السلة</small></button>
+  <button onclick="goRepair()">🔧<small>الصيانة</small></button>
+</nav>
+<div id="detailsModal" class="modal">
+  <div class="box">
+    <span class="close" onclick="closeDetails()">×</span>
+    <div id="detailsContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
